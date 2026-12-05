@@ -1,0 +1,323 @@
+/* All rules belong to this demo. Started from phone-touch's fitness.css. */
+.gj {
+  & .ss-stage {
+    --ss-accent: #E0413F;
+    --ss-accent-2: #4D9BE0;
+    --ss-accent-soft: rgba(224, 65, 63, 0.12);
+    --ss-font: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    --gj-serif: 'Noto Serif KR', 'Nanum Myeongjo', serif;
+    --gj-open: cubic-bezier(0.3, 0.75, 0.1, 1);
+    overflow: hidden;
+    border-radius: 0;
+    /* The site's paper, one shade deeper so the white phone reads */
+    background: #EAE5DA;
+  }
+
+  /* Pinned, bottom bleed: inset one gutter from the top, centered, runs off the bottom */
+  .gj-phone {
+    position: absolute;
+    top: 48px;
+    left: 50px;
+  }
+
+  .gj-phone .ss-phone__status {
+    transition: color 0.35s ease;
+  }
+
+  .gj-phone[data-open] .ss-phone__status {
+    color: #fff;
+  }
+
+  /* ---- List ---- */
+
+  .gj-list {
+    position: absolute;
+    inset: 0;
+    background: #F4F1EA;
+    transition: opacity 0.6s ease;
+  }
+
+  .gj-list[data-back] {
+    opacity: 0.55;
+  }
+
+  .gj-head {
+    position: absolute;
+    top: 66px;
+    right: 20px;
+    left: 20px;
+    display: grid;
+    gap: 0;
+  }
+
+  .gj-eyebrow {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 20px;
+    letter-spacing: 0.04em;
+    color: #5C5850;
+  }
+
+  .gj-title {
+    font-family: var(--gj-serif);
+    font-size: 32px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 36px;
+    color: #111;
+  }
+
+  .gj-card,
+  .gj-slot {
+    position: absolute;
+    left: 16px;
+    width: calc(100% - 32px);
+    height: 132px;
+    border-radius: 22px;
+  }
+
+  .gj-card {
+    overflow: hidden;
+  }
+
+  .gj-card__text,
+  .gj-hero__text {
+    position: absolute;
+    bottom: 18px;
+    left: 20px;
+    right: 20px;
+    display: grid;
+    gap: 4px;
+    justify-items: start;
+  }
+
+  .gj-card__title {
+    font-family: var(--gj-serif);
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 22px;
+    letter-spacing: -0.01em;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+
+  .gj-card__sub {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 17px;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  /* Each writer's pin color, as on the site */
+  .gj-art--jaeun { background: #E0413F; }
+  .gj-art--yerim { background: #4D9BE0; }
+  .gj-art--jinhee { background: #1C2A4A; }
+
+  .gj-tabs {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    justify-content: space-around;
+    height: 83px;
+    padding: 10px 24px 0;
+    border-top: 0.5px solid rgba(0, 0, 0, 0.1);
+    background: rgba(249, 249, 249, 0.94);
+  }
+
+  .gj-tab {
+    display: grid;
+    gap: 6px;
+    justify-items: center;
+  }
+
+  .gj-tab__icon {
+    width: 26px;
+    height: 22px;
+    border-radius: 7px;
+    background: #c4c4c7;
+  }
+
+  .gj-tab__label {
+    width: 36px;
+    height: 6px;
+    border-radius: 3px;
+    background: #d6d6d9;
+  }
+
+  .gj-tab[data-on] .gj-tab__icon {
+    background: var(--ss-accent);
+  }
+
+  /* ---- The card that becomes the piece ---- */
+
+  .gj-press {
+    position: absolute;
+    inset: 0;
+    transition: transform 0.2s ease;
+    will-change: transform;
+  }
+
+  .gj-detail {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+
+  .gj-phone:has(.gj-slot[data-pressed]) .gj-press {
+    transform: scale(0.97);
+  }
+
+  .gj-detail__inner {
+    position: relative;
+    background: #fff;
+    min-height: 100%;
+    will-change: transform;
+    transition: transform 0.62s var(--gj-open), background-color 0.18s ease-out;
+  }
+
+  .gj-detail:not([data-open]) .gj-detail__inner {
+    background-color: transparent;
+    transition: transform 0.62s var(--gj-open), background-color 0.16s ease-out 0.08s;
+  }
+
+  .gj-detail:not([data-open]) .gj-body {
+    opacity: 0;
+    transition: opacity 0.08s ease-out;
+  }
+
+  .gj-hero {
+    position: relative;
+    transition: clip-path 0.62s var(--gj-open);
+    height: 300px;
+  }
+
+  .gj-hero__text {
+    bottom: 20px;
+    will-change: transform;
+    transition: transform 0.62s var(--gj-open);
+  }
+
+  .gj-hero__title {
+    font-family: var(--gj-serif);
+    font-size: 30px;
+    font-weight: 900;
+    line-height: 36px;
+    letter-spacing: -0.02em;
+    color: #fff;
+    transform-origin: 0 100%;
+    will-change: transform;
+    transition: transform 0.62s var(--gj-open);
+  }
+
+  /* Closed, the piece's title sits at the list's size, so the card reads as one of three */
+  .gj-detail:not([data-open]) .gj-hero__title {
+    transform: scale(0.567);
+  }
+
+  .gj-hero__sub {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 20px;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .gj-close {
+    position: absolute;
+    top: 62px;
+    right: 20px;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(10, 20, 40, 0.28);
+    color: #fff;
+    opacity: 0;
+    transition: opacity 0.3s ease, transform 0.15s ease;
+  }
+
+  .gj-detail[data-open] .gj-close {
+    opacity: 1;
+    transition-delay: 0.25s, 0s;
+  }
+
+  .gj-close[data-pressed] {
+    transform: scale(0.9);
+  }
+
+  .gj-body {
+    display: grid;
+    gap: 18px;
+    padding: 24px 20px 0;
+  }
+
+  .gj-first {
+    margin: 0;
+    font-family: var(--gj-serif);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 26px;
+    color: #111;
+  }
+
+  .gj-para {
+    display: grid;
+    gap: 11px;
+  }
+
+  .gj-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-block: 0.5px solid rgba(0, 0, 0, 0.1);
+  }
+
+  .gj-like {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    padding: 0 14px 0 12px;
+    border-radius: 18px;
+    background: #F2EFEA;
+    color: #6b6b70;
+    font-size: 15px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    will-change: transform;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.15s ease;
+  }
+
+  .gj-like__icon {
+    display: grid;
+    place-items: center;
+    width: 16px;
+    height: 16px;
+    color: #b9b6b0;
+    transition: color 0.25s ease, transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+
+  .gj-like[data-on] {
+    background: rgba(224, 65, 63, 0.1);
+    color: #E0413F;
+  }
+
+  .gj-like[data-on] .gj-like__icon {
+    color: #E0413F;
+    transform: scale(1.15);
+  }
+
+  .gj-like[data-pressed] {
+    transform: scale(0.95);
+  }
+
+  & .ss-stage[data-layout='compact'] .gj-phone { top: 16px; left: 16px; }
+}

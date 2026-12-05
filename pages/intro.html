@@ -1,166 +1,75 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="칼럼단 공짜 소개 - 사회적이고 철학적인 주제를 다루는 공동체" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>소개 | 칼럼단 공짜</title>
-  
-  <!-- Fonts -->
-  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet" />
-  <link href="https://cdn.jsdelivr.net/gh/toss/tossface/dist/tossface.css" rel="stylesheet" />
-  
-  <style>
-    :root {
-      --color-bg: #FFF7F0;
-      --color-primary: #D92525;
-      --color-text: #002F6C;
-      --color-footer-bg: #002F6C;
-      --color-footer-text: #FEDD75;
-      --max-width: 800px;
-      --spacing-md: 1.5rem;
-      --spacing-lg: 3rem;
-    }
+  <meta name="description" content="칼럼단 공짜 소개 - 사회적이고 철학적인 주제를 다루는 공동체">
+  <meta name="theme-color" content="#FFFFFF">
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    body {
-      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--color-bg);
-      color: var(--color-text);
-      line-height: 1.7;
-      padding: var(--spacing-lg) 1rem;
-      padding-bottom: 8rem;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .container {
-      max-width: var(--max-width);
-      margin: 0 auto;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      text-align: center;
-    }
-
-    h1 {
-      font-size: clamp(2rem, 5vw, 2.5rem);
-      color: var(--color-primary);
-      margin-bottom: 3rem;
-    }
-
-    .emoji {
-      font-family: 'Tossface', sans-serif;
-    }
-
-    .intro-content {
-      max-width: 600px;
-      margin: 0 auto;
-    }
-
-    p {
-      margin-bottom: var(--spacing-md);
-      word-break: keep-all;
-      font-size: 1.1rem;
-      line-height: 2;
-    }
-
-    .intro-content p:last-child {
-      font-weight: 700;
-      font-size: 1.5rem;
-      margin-top: 2rem;
-      color: var(--color-primary);
-    }
-
-    /* Footer */
-    footer {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      background: var(--color-footer-bg);
-      color: var(--color-footer-text);
-      text-align: center;
-      padding: 1.5rem 1rem;
-      box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
-    }
-
-    .back-link {
-      display: inline-block;
-      font-size: 1rem;
-      font-weight: 700;
-      text-decoration: none;
-      color: var(--color-footer-text);
-      padding: 0.5rem 1rem;
-      border: 2px solid var(--color-footer-text);
-      border-radius: 20px;
-      transition: all 0.2s ease;
-    }
-
-    .back-link:hover,
-    .back-link:focus {
-      background-color: var(--color-footer-text);
-      color: var(--color-footer-bg);
-      outline: none;
-    }
-
-    @media (max-width: 768px) {
-      body {
-        padding: 2rem 1rem 8rem;
-      }
-
-      h1 {
-        margin-bottom: 2rem;
-      }
-
-      p {
-        font-size: 1rem;
-      }
-
-      .intro-content p:last-child {
-        font-size: 1.3rem;
-      }
-    }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/site.css?v=20261205b">
 </head>
-<body>
-  <div class="container">
-    <h1>칼럼단 공짜 소개 <span class="emoji">⚡️</span></h1>
-
-    <div class="intro-content">
-      <p>
-        비어 있는 '공空'에, <br>
-        우리는 문자 '자字'를 가져다 붙여 <br>
-        빈자리를 만드는 글을 씁니다.
-      </p>
-
-      <p>
-        금이 가서 틈이 생기면 <br>
-        아무도 발견하지 못하는 고요한 숨이 들어차겠지요<br>
-        멈추지 못하는 숨이 서서히 몰아닥치겠지요
-      </p>
-
-      <p>
-        그렇게 틈을 내어 숨을 쉽니다.
-      </p>
-
-      <p>
-        공짜!
-      </p>
+<body class="page-intro" data-root="../">
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="masthead">
+    <div class="wrap mast-row">
+      <nav class="mast-nav" aria-label="주요 메뉴"><a href="../pages/intro.html" aria-current="page">소개</a><a href="../pages/columns.html">칼럼집</a><a href="../pages/newsletter.html">뉴스레터</a></nav>
+      <a class="logo" href="../index.html">칼럼단 공짜</a>
+      <nav class="mast-nav mast-nav--end" aria-label="인스타그램"><a href="https://www.instagram.com/gongjja_letter" target="_blank" rel="noopener noreferrer">인스타그램</a></nav>
     </div>
-  </div>
+  </header>
 
-  <footer>
-    <a class="back-link" href="../index.html" aria-label="메인 페이지로 돌아가기">
-      <span class="emoji">←</span> 메인으로 돌아가기
-    </a>
+  <main id="main">
+    <section class="split" aria-labelledby="intro-title">
+      <div class="split-text">
+        <h1 class="display" id="intro-title">칼럼단 공짜 소개</h1>
+        <div class="manifesto">
+          <p>
+            비어 있는 '공空'에,<br>
+            우리는 문자 '자字'를 가져다 붙여<br>
+            빈자리를 만드는 글을 씁니다.
+          </p>
+          <p>
+            금이 가서 틈이 생기면<br>
+            아무도 발견하지 못하는 고요한 숨이 들어차겠지요<br>
+            멈추지 못하는 숨이 서서히 몰아닥치겠지요
+          </p>
+          <p>그렇게 틈을 내어 숨을 쉽니다.</p>
+          <p class="shout">공짜!</p>
+        </div>
+      </div>
+      <figure class="split-figure">
+        <img src="../assets/img/teum-drawing.webp" width="818" height="825" alt="펜으로 그린 책장. 양쪽 책장이 갈라져 가운데에 틈이 나 있다.">
+      </figure>
+    </section>
+
+    <div class="wrap">
+      <section class="section" aria-labelledby="history-title">
+        <div class="section-title"><h2 id="history-title">연혁</h2></div>
+        <ol class="years">
+          <li><span class="y">2024</span><a href="columns.html#mak">산문집 막</a></li>
+          <li><span class="y">2025</span><a href="columns.html#pan">산문집 판</a></li>
+          <li><span class="y">2026</span><a href="columns.html#m26">산문집 점</a></li>
+        </ol>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <p>웹진 «공짜»<br>
+      © 칼럼단 공짜<br>
+      All rights reserved</p>
+      <p>대표 인스타그램: <a href="https://www.instagram.com/gongjja_letter" target="_blank" rel="noopener noreferrer">@gongjja_letter</a><br>
+      주소: 서울특별시 영등포구 영신로 200, 신관 302호</p>
+    </div>
   </footer>
+
+  <script src="../assets/js/catalog.js?v=20261205b"></script>
+  <script src="../assets/js/site.js?v=20261205b"></script>
 </body>
 </html>

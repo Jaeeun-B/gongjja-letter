@@ -1,0 +1,22 @@
+{
+  "name": "gongjja-stage",
+  "private": true,
+  "type": "module",
+  "description": "Stageshow demos for the 칼럼단 공짜 site. `npm run build` writes ../assets/stage/stage.js and stage.css.",
+  "scripts": {
+    "build": "vite build",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "lucide-react": "0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.1",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.7.0",
+    "typescript": "^5.6.3",
+    "vite": "^6.4.5"
+  }
+}

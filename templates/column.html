@@ -1,0 +1,87 @@
+<!-- TEMPLATE GUIDE
+  새 글 올리는 법
+  1. 이 파일을 columns/<호수>/<호수>_<이름>.html 로 복사합니다. (예: columns/202701/202701_jaeun.html)
+  2. {{...}} 자리를 채웁니다.
+       ROOT          ../../  (columns/<호수>/ 아래라면 그대로)
+       ID            파일 이름에서 .html 뺀 것. assets/js/catalog.js 의 id 와 같아야 합니다
+       TITLE, H1     글 제목
+       DESCRIPTION   검색, 공유용 한 줄 소개
+       GENRE         수필, 에세이, 리뷰, 소설, 시 등
+       AUTHOR        필명
+       BODY          본문 (<p>문단</p>, 소제목은 <h2>, 장면 전환은 <hr>)
+       BIO           필자 소개 문단 (없으면 비워 두기)
+       META          2027/01<br>칼럼단 공짜
+  3. assets/js/catalog.js 의 works 목록에 한 줄을 추가합니다.
+     메인, 칼럼집, 글 하단의 다른 글 읽기와 이전 글, 다음 글이 자동으로 바뀝니다.
+  이 안내 주석은 지워도 됩니다.
+-->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{TITLE}} | 칼럼단 공짜</title>
+  <meta name="description" content="{{DESCRIPTION}}">
+  <meta name="theme-color" content="#FFFFFF">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ROOT}}assets/css/site.css?v=20261205b">
+</head>
+<body class="page-article" data-root="{{ROOT}}" data-id="{{ID}}">
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <div class="progress" aria-hidden="true"></div>
+  <header class="masthead">
+    <div class="wrap mast-row">
+      <nav class="mast-nav" aria-label="주요 메뉴"><a href="{{ROOT}}pages/intro.html">소개</a><a href="{{ROOT}}pages/columns.html" aria-current="page">칼럼집</a><a href="{{ROOT}}pages/newsletter.html">뉴스레터</a></nav>
+      <a class="logo" href="{{ROOT}}index.html">칼럼단 공짜</a>
+      <nav class="mast-nav mast-nav--end" aria-label="인스타그램"><a href="https://www.instagram.com/gongjja_letter" target="_blank" rel="noopener noreferrer">인스타그램</a></nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="article" data-a="{{AUTHOR}}">
+      <header class="article-head">
+        <p class="kicker">{{GENRE}}</p>
+        <h1>{{H1}}</h1>
+        <p class="byline"><b>{{AUTHOR}}</b></p>
+      </header>
+
+      <div class="script">
+{{BODY}}
+      </div>
+
+      <section class="author-box" aria-label="필자">
+        <p class="author-name">{{AUTHOR}}</p>
+        <div class="bio">
+{{BIO}}
+        </div>
+        <p class="meta">{{META}}</p>
+      </section>
+
+      <div class="share">
+        <button type="button" data-action="copy">URL 복사하기</button>
+        <button type="button" data-action="print">본문 인쇄하기</button>
+      </div>
+
+      <section class="encore" data-encore aria-label="다른 글 읽기"></section>
+    </article>
+    <div class="toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <p>웹진 «공짜»<br>
+      © 칼럼단 공짜<br>
+      All rights reserved</p>
+      <p>대표 인스타그램: <a href="https://www.instagram.com/gongjja_letter" target="_blank" rel="noopener noreferrer">@gongjja_letter</a><br>
+      주소: 서울특별시 영등포구 영신로 200, 신관 302호</p>
+    </div>
+  </footer>
+
+  <script src="{{ROOT}}assets/js/catalog.js?v=20261205b"></script>
+  <script src="{{ROOT}}assets/js/site.js?v=20261205b"></script>
+</body>
+</html>
