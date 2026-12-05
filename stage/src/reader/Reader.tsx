@@ -28,7 +28,7 @@ const HEADER = 300
 const LIKES = 128
 
 const WORKS = [
-  { title: '회고 외 다섯 편', author: '재은', art: 'gj-art--jaeun' },
+  { title: '회고', author: '재은', art: 'gj-art--jaeun' },
   { title: '그늘', author: '예림', art: 'gj-art--yerim' },
   { title: '나는 내가 시한부였으면 좋겠다', author: '진희', art: 'gj-art--jinhee' },
 ]
