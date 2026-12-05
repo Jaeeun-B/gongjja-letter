@@ -113,9 +113,27 @@ ul, ol { padding: 0; list-style: none; }
 
 .hero .display { font-size: clamp(56px, 7vw, 104px); }
 
+/* 문집 이름 옆 한자 */
+.hanja { margin-left: .1em; font-family: 'Noto Serif KR', serif; font-weight: 400; font-size: .5em; vertical-align: .9em; color: var(--ink-soft); }
+.kicker .hanja { font-size: .9em; vertical-align: 0; color: inherit; }
+
+/* 메인 제목 뒤 크고 옅은 한자 */
+.ghost {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -52%);
+  font-family: 'Noto Serif KR', serif;
+  font-size: clamp(260px, 34vw, 460px);
+  line-height: 1;
+  color: #F1EEE8;
+  pointer-events: none;
+  user-select: none;
+}
+
 /* 떨어지는 점 */
 .fall { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.split-text > :not(.fall) { position: relative; }
+.split-text > :not(.fall):not(.ghost) { position: relative; }
 
 /* 차례: 문집 맨 앞 장처럼 */
 .contents { margin-top: 72px; border-top: 1px solid var(--ink); }

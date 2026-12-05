@@ -21,6 +21,8 @@
   }
 
   function href(w) { return ROOT + w.url; }
+  function hanja(s) { return s.hanja ? '<span class="hanja">' + esc(s.hanja) + '</span>' : ''; }
+  function seasonName(s) { return esc(s.label) + hanja(s); }
   function byIssueDesc(a, b) { return b.issue.localeCompare(a.issue); }
   function latestSeason() { return data.seasons[data.seasons.length - 1]; }
   function worksIn(id) { return data.works.filter(function (w) { return w.season === id; }); }
@@ -74,7 +76,8 @@
         '</li>'
       );
     }).join('');
-    document.querySelectorAll('[data-latest-label]').forEach(function (n) { n.textContent = s.label; });
+    document.querySelectorAll('[data-latest-label]').forEach(function (n) { n.innerHTML = seasonName(s); });
+    document.querySelectorAll('[data-latest-hanja]').forEach(function (n) { n.textContent = s.hanja || ''; });
   }
 
   // ---------- 칼럼집 ----------
@@ -86,7 +89,7 @@
       works.forEach(function (w) { if (issues.indexOf(w.issue) < 0) issues.push(w.issue); });
       return (
         '<section class="season section" id="' + esc(s.id) + '" aria-labelledby="h-' + esc(s.id) + '">' +
-          '<div class="section-title"><h2 id="h-' + esc(s.id) + '">' + esc(s.label) + '</h2></div>' +
+          '<div class="section-title"><h2 id="h-' + esc(s.id) + '">' + seasonName(s) + '</h2></div>' +
           issues.map(function (iss) {
             var ws = works.filter(function (w) { return w.issue === iss; });
             var label = ws[0].issueLabel;

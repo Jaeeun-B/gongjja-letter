@@ -11,10 +11,11 @@ window.GONGJJA = {
   cast: ['재은', '진희', '지유', '솔', '예림'],
 
   // 문집 단위. 마지막 문집이 메인의 신간호에 올라갑니다.
+  // hanja: 문집 이름 옆에 작게 붙는 한자 (메인에는 제목 뒤에 크게 깔림)
   seasons: [
-    { id: 'mak', label: '산문집 막', year: '2024' },
-    { id: 'pan', label: '산문집 판', year: '2025' },
-    { id: 'm26', label: '산문집 점', year: '2026' }
+    { id: 'mak', label: '산문집 막', hanja: '幕', year: '2024' },
+    { id: 'pan', label: '산문집 판', hanja: '辦', year: '2025' },
+    { id: 'm26', label: '산문집 점', hanja: '漸', year: '2026' }
   ],
 
   // 글 목록. 오래된 순서대로 적습니다.
