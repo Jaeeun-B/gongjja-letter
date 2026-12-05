@@ -1,7 +1,8 @@
 /**
  * 칼럼단 공짜 사이트 스크립트
  * catalog.js(window.GONGJJA)를 읽어 페이지마다 필요한 목록을 채웁니다.
- *   [data-latest]   신간호 (메인)
+ *   [data-latest]   신간호 차례 (메인)
+ *   [data-parts]    나눈 글의 편 번호
  *   [data-archive]  칼럼집 전체와 필자 필터
  *   [data-encore]   글 하단 다른 글 읽기, 이전 글, 다음 글
  *   [data-fall]     메인 대표 칸에 떨어지는 점
@@ -35,16 +36,35 @@
     );
   }
 
-  // ---------- 메인: 신간호 ----------
+  // 여러 편으로 나눈 글은 series 하나로 묶습니다
+  function groups(works) {
+    var out = [];
+    works.forEach(function (w) {
+      var key = w.series || w.id;
+      var g = out.filter(function (x) { return x.key === key; })[0];
+      if (!g) { g = { key: key, title: w.series || w.title, author: w.author, genre: w.genre, works: [] }; out.push(g); }
+      g.works.push(w);
+    });
+    return out;
+  }
+
+  // ---------- 메인: 신간호 차례 ----------
   function renderLatest(el) {
     var s = latestSeason();
     if (!s) return;
-    el.innerHTML = worksIn(s.id).map(function (w) {
+    el.innerHTML = groups(worksIn(s.id)).map(function (g) {
+      var first = g.works[0];
+      var parts = g.works.length > 1
+        ? '<span class="entry-parts">' + g.works.map(function (w) {
+            return '<a href="' + esc(href(w)) + '" aria-label="' + esc(w.title) + '">(' + esc(w.part) + ')</a>';
+          }).join('') + '</span>'
+        : '<span class="entry-parts"></span>';
       return (
-        '<li><a href="' + esc(href(w)) + '">' +
-          '<span class="t">' + esc(w.title) + '</span>' +
-          '<span class="w">' + who(w.author) + '</span>' +
-        '</a></li>'
+        '<li class="entry">' +
+          '<span class="entry-who"><b>' + esc(g.author) + '</b>' + (g.genre ? ' ' + esc(g.genre) : '') + '</span>' +
+          '<a class="entry-title" href="' + esc(href(first)) + '">' + esc(g.title) + '</a>' +
+          parts +
+        '</li>'
       );
     }).join('');
     document.querySelectorAll('[data-latest-label]').forEach(function (n) { n.textContent = s.label; });
@@ -128,6 +148,16 @@
     }
   }
 
+  // ---------- 글: 나눈 편 번호 ----------
+  function renderParts(el) {
+    var id = body.getAttribute('data-id');
+    var me = data.works.filter(function (w) { return w.id === id; })[0];
+    if (!me || !me.series) { el.hidden = true; return; }
+    el.innerHTML = data.works.filter(function (w) { return w.series === me.series; }).map(function (w) {
+      return '<a href="' + esc(href(w)) + '"' + (w.id === me.id ? ' aria-current="page"' : '') + ' aria-label="' + esc(w.title) + '">(' + esc(w.part) + ')</a>';
+    }).join('');
+  }
+
   // ---------- 글 하단 ----------
   function renderEncore(el) {
     var id = body.getAttribute('data-id');
@@ -139,20 +169,36 @@
     var prev = mine[i - 1];
     var next = mine[i + 1];
 
-    var others = data.works.filter(function (w) { return w.issue === me.issue && w.id !== me.id; });
-    if (!others.length) {
-      var idx = data.works.indexOf(me);
-      others = data.works.slice(Math.max(0, idx - 3), idx).reverse();
+    var nav = document.querySelector('[data-post-nav]');
+    if (nav) {
+      nav.innerHTML =
+        (prev ? '<a class="prev" href="' + esc(href(prev)) + '"><small>← 이전 글</small><span>' + esc(prev.title) + '</span></a>' : '') +
+        (next ? '<a class="next" href="' + esc(href(next)) + '"><small>다음 글 →</small><span>' + esc(next.title) + '</span></a>' : '');
+      if (!prev && !next) nav.hidden = true;
+    }
+
+    // 같은 호의 다른 글 (나눈 글은 첫 편만)
+    var seen = {};
+    var others = data.works.filter(function (w) {
+      if (w.issue !== me.issue || w.author === me.author) return false;
+      var key = w.series || w.id;
+      if (seen[key]) return false;
+      seen[key] = true;
+      return true;
+    });
+    // 세 편이 안 되면 바로 앞 호의 글로 채웁니다
+    if (others.length < 3) {
+      data.works.slice(0, data.works.indexOf(me)).reverse().forEach(function (w) {
+        var key = w.series || w.id;
+        if (others.length >= 3 || w.series === me.series || seen[key]) return;
+        seen[key] = true;
+        others.push(w);
+      });
     }
 
     el.innerHTML =
       '<div class="section-title"><h2>다른 글 읽기</h2></div>' +
-      '<div class="cards">' + others.slice(0, 3).map(card).join('') + '</div>' +
-      '<nav class="post-nav" aria-label="이전 글, 다음 글">' +
-        (prev ? '<a class="prev" href="' + esc(href(prev)) + '"><small>← 이전 글</small><span>' + esc(prev.title) + '</span></a>' : '') +
-        '<a class="home" href="' + esc(ROOT + 'index.html') + '">메인으로</a>' +
-        (next ? '<a class="next" href="' + esc(href(next)) + '"><small>다음 글 →</small><span>' + esc(next.title) + '</span></a>' : '') +
-      '</nav>';
+      '<div class="cards">' + others.slice(0, 3).map(card).join('') + '</div>';
   }
 
   // ---------- 읽은 만큼 막대 ----------
@@ -308,6 +354,7 @@
 
   run('[data-latest]', renderLatest);
   run('[data-archive]', renderArchive);
+  run('[data-parts]', renderParts);
   run('[data-encore]', renderEncore);
   run('[data-fall]', setupFall);
   setupProgress();

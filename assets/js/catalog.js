@@ -19,6 +19,7 @@ window.GONGJJA = {
 
   // 글 목록. 오래된 순서대로 적습니다.
   // issue: 호수(정렬 기준), issueLabel: 화면에 보일 이름
+  // series, part: 여러 편으로 나눈 글은 같은 series 이름에 part 번호를 붙입니다
   works: [
     { id: '202412_jaeun',  season: 'mak', issue: '202412', issueLabel: '202412호', author: '재은', genre: '리뷰',   title: '나의 고도에게' },
     { id: '202412_jinhee', season: 'mak', issue: '202412', issueLabel: '202412호', author: '진희', genre: '에세이', title: '나의 포기' },
@@ -45,9 +46,18 @@ window.GONGJJA = {
     { id: '202511_jiyu',   season: 'pan', issue: '202511', issueLabel: '202511호', author: '지유', genre: '수필',   title: '베를린, 드레스덴' },
     { id: '202511_sol',    season: 'pan', issue: '202511', issueLabel: '202511호', author: '솔',   genre: '수필',   title: '추석' },
 
-    { id: '2026_jaeun',    season: 'm26', issue: '2026',   issueLabel: '산문집 점', author: '재은', genre: '', title: '회고 외 다섯 편' },
-    { id: '2026_jinhee',   season: 'm26', issue: '2026',   issueLabel: '산문집 점', author: '진희', genre: '에세이', title: '나는 내가 시한부였으면 좋겠다' },
-    { id: '2026_yerim',    season: 'm26', issue: '2026',   issueLabel: '산문집 점', author: '예림', genre: '소설',   title: '그늘' }
+    { id: '2026_jaeun_1', season: 'm26', issue: '2026', issueLabel: '산문집 점', author: '재은', genre: '', series: '회고 외 다섯 편', part: 1, title: '회고 외 다섯 편 (1)' },
+    { id: '2026_jaeun_2', season: 'm26', issue: '2026', issueLabel: '산문집 점', author: '재은', genre: '', series: '회고 외 다섯 편', part: 2, title: '회고 외 다섯 편 (2)' },
+    { id: '2026_jaeun_3', season: 'm26', issue: '2026', issueLabel: '산문집 점', author: '재은', genre: '', series: '회고 외 다섯 편', part: 3, title: '회고 외 다섯 편 (3)' },
+    { id: '2026_jaeun_4', season: 'm26', issue: '2026', issueLabel: '산문집 점', author: '재은', genre: '', series: '회고 외 다섯 편', part: 4, title: '회고 외 다섯 편 (4)' },
+    { id: '2026_jinhee_1', season: 'm26', issue: '2026', issueLabel: '산문집 점', author: '진희', genre: '에세이', series: '나는 내가 시한부였으면 좋겠다', part: 1, title: '나는 내가 시한부였으면 좋겠다 (1)' },
+    { id: '2026_jinhee_2', season: 'm26', issue: '2026', issueLabel: '산문집 점', author: '진희', genre: '에세이', series: '나는 내가 시한부였으면 좋겠다', part: 2, title: '나는 내가 시한부였으면 좋겠다 (2)' },
+    { id: '2026_jinhee_3', season: 'm26', issue: '2026', issueLabel: '산문집 점', author: '진희', genre: '에세이', series: '나는 내가 시한부였으면 좋겠다', part: 3, title: '나는 내가 시한부였으면 좋겠다 (3)' },
+    { id: '2026_jinhee_4', season: 'm26', issue: '2026', issueLabel: '산문집 점', author: '진희', genre: '에세이', series: '나는 내가 시한부였으면 좋겠다', part: 4, title: '나는 내가 시한부였으면 좋겠다 (4)' },
+    { id: '2026_yerim_1', season: 'm26', issue: '2026', issueLabel: '산문집 점', author: '예림', genre: '소설', series: '그늘', part: 1, title: '그늘 (1)' },
+    { id: '2026_yerim_2', season: 'm26', issue: '2026', issueLabel: '산문집 점', author: '예림', genre: '소설', series: '그늘', part: 2, title: '그늘 (2)' },
+    { id: '2026_yerim_3', season: 'm26', issue: '2026', issueLabel: '산문집 점', author: '예림', genre: '소설', series: '그늘', part: 3, title: '그늘 (3)' },
+    { id: '2026_yerim_4', season: 'm26', issue: '2026', issueLabel: '산문집 점', author: '예림', genre: '소설', series: '그늘', part: 4, title: '그늘 (4)' }
   ]
 };
 
