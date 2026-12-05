@@ -211,19 +211,24 @@
   }
 
   // ---------- 읽은 만큼 막대 ----------
+  // 스크롤할 때는 scrollY 만 읽고, 문서 높이는 크기가 바뀔 때만 다시 잽니다.
   function setupProgress() {
     var bar = document.querySelector('.progress');
     if (!bar) return;
-    var ticking = false;
+    var max = 1, ticking = false;
+    function measure() { max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight); }
     function update() {
-      var max = document.documentElement.scrollHeight - window.innerHeight;
-      var p = max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0;
-      bar.style.transform = 'scaleX(' + p + ')';
       ticking = false;
+      var p = Math.min(Math.max(window.scrollY / max, 0), 1);
+      bar.style.transform = 'scaleX(' + p + ')';
     }
-    window.addEventListener('scroll', function () {
+    function onScroll() {
       if (!ticking) { ticking = true; requestAnimationFrame(update); }
-    }, { passive: true });
+    }
+    measure();
+    if ('ResizeObserver' in window) new ResizeObserver(function () { measure(); onScroll(); }).observe(document.body);
+    window.addEventListener('resize', function () { measure(); onScroll(); }, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
     update();
   }
 
@@ -265,30 +270,51 @@
   }
 
   // ---------- 메인: 떨어지는 점 ----------
-  // 그림 속 압정 색으로 작은 점이 떨어져 바닥에 쌓였다가 천천히 사라집니다.
+  // 그림 속 압정 색으로 작은 점이 천천히 내려와 바닥에 쌓였다가 사라집니다.
+  // 모바일에서 부드럽도록:
+  //   - 애니메이션 루프는 언제나 하나 (start/stop 으로만 켜고 끔)
+  //   - 화면 밖이거나 탭이 숨으면 멈춤
+  //   - 캔버스 크기가 실제로 바뀔 때만 다시 잡음 (주소창이 움직일 때 생기는 resize 무시)
+  //   - 점은 가속하지 않고 일정한 속도로 흔들리며 내려옴 (30fps 에서도 끊겨 보이지 않게)
   function setupFall(canvas) {
     var ctx = canvas.getContext('2d');
     if (!ctx) return;
+
     var COLORS = ['#E0413F', '#1C2A4A', '#3F7F4E', '#F2B230', '#4D9BE0', '#F06A3C', '#D9D4CA'];
+    var REST = 4;        // 바닥에 머무는 시간(초)
+    var FADE = 1.5;      // 사라지는 시간(초)
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var W = 0, H = 0, dots = [], last = 0, spawnAt = 0, running = true, visible = true;
 
-    function size() {
-      var r = canvas.getBoundingClientRect();
-      W = r.width; H = r.height;
+    var W = 0, H = 0, max = 0;
+    var dots = [];
+    var raf = 0, last = 0, clock = 0, spawnIn = 0;
+    var onScreen = true;
+
+    function resize() {
+      var w = canvas.clientWidth, h = canvas.clientHeight;
+      if (Math.abs(w - W) < 1 && Math.abs(h - H) < 1) return false;
+      W = w; H = h;
       canvas.width = Math.round(W * dpr);
       canvas.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      max = Math.max(24, Math.min(90, Math.round(W / 7)));
+      for (var i = 0; i < dots.length; i++) {
+        var d = dots[i];
+        if (d.x > W - d.r) d.x = W - d.r;
+        if (d.rest || d.y > H - d.r) { d.y = H - d.r; }
+      }
+      return true;
     }
 
-    function make(y) {
+    function make() {
       return {
         x: 8 + Math.random() * (W - 16),
-        y: y,
+        y: -8,
         r: 2.5 + Math.random() * 3,
-        vy: 20 + Math.random() * 40,
-        vx: (Math.random() - .5) * 12,
+        v: 45 + Math.random() * 55,          // 내려오는 속도 px/s
+        sway: 6 + Math.random() * 10,        // 좌우 흔들림 폭
+        phase: Math.random() * 6.28,
         c: COLORS[(Math.random() * COLORS.length) | 0],
         rest: 0,
         a: 1
@@ -302,58 +328,87 @@
         ctx.globalAlpha = d.a;
         ctx.fillStyle = d.c;
         ctx.beginPath();
-        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.arc(d.x, d.y, d.r, 0, 6.2832);
         ctx.fill();
       }
       ctx.globalAlpha = 1;
     }
 
-    function step(t) {
-      if (!running) return;
-      var dt = Math.min((t - (last || t)) / 1000, .05);
-      last = t;
-      if (t > spawnAt && dots.length < 90) {
-        dots.push(make(-8));
-        spawnAt = t + 160 + Math.random() * 260;
+    function update(dt) {
+      clock += dt;
+      spawnIn -= dt;
+      if (spawnIn <= 0 && dots.length < max) {
+        dots.push(make());
+        spawnIn = .2 + Math.random() * .3;
       }
       for (var i = dots.length - 1; i >= 0; i--) {
         var d = dots[i];
         if (d.rest) {
           d.rest += dt;
-          if (d.rest > 5) d.a -= dt * .5;
-          if (d.a <= 0) dots.splice(i, 1);
+          if (d.rest > REST) {
+            d.a -= dt / FADE;
+            if (d.a <= 0) { dots[i] = dots[dots.length - 1]; dots.pop(); }
+          }
           continue;
         }
-        d.vy += 260 * dt;
-        d.x += d.vx * dt;
-        d.y += d.vy * dt;
-        if (d.y >= H - d.r) { d.y = H - d.r; d.rest = dt; }
+        d.y += d.v * dt;
+        d.x += Math.cos(clock * 1.3 + d.phase) * d.sway * dt;
+        if (d.y >= H - d.r) { d.y = H - d.r; d.rest = 1e-6; }
+      }
+    }
+
+    function frame(t) {
+      raf = 0;
+      var dt = last ? Math.min((t - last) / 1000, 1 / 20) : 0;
+      last = t;
+      update(dt);
+      draw();
+      start();
+    }
+
+    function start() {
+      if (raf || reduce || !onScreen || document.hidden) return;
+      raf = requestAnimationFrame(frame);
+    }
+
+    function stop() {
+      if (raf) cancelAnimationFrame(raf);
+      raf = 0;
+      last = 0;
+    }
+
+    resize();
+
+    if (reduce) {
+      for (var k = 0; k < 40; k++) {
+        var d = make();
+        d.y = H - d.r - Math.random() * 3;
+        d.rest = 1e-6;
+        dots.push(d);
       }
       draw();
-      if (visible) requestAnimationFrame(step); else last = 0;
     }
 
-    size();
-    if (reduce) {
-      for (var k = 0; k < 40; k++) { var d = make(H - 4 - Math.random() * 6); d.y = H - d.r - Math.random() * 3; dots.push(d); }
-      draw();
-      window.addEventListener('resize', function () { size(); draw(); });
-      return;
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(function () { if (resize()) draw(); }).observe(canvas);
+    } else {
+      window.addEventListener('resize', function () { if (resize()) draw(); });
     }
 
-    window.addEventListener('resize', function () { size(); dots = dots.filter(function (d) { return d.x < W; }); });
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (es) {
-        var was = visible;
-        visible = es[0].isIntersecting;
-        if (visible && !was) requestAnimationFrame(step);
+        onScreen = es[es.length - 1].isIntersecting;
+        if (onScreen) start(); else stop();
       }).observe(canvas);
     }
+
     document.addEventListener('visibilitychange', function () {
-      running = !document.hidden;
-      if (running) { last = 0; requestAnimationFrame(step); }
+      if (document.hidden) stop(); else start();
     });
-    requestAnimationFrame(step);
+
+    // 첫 화면이 그려진 뒤에 시작
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start, { once: true });
   }
 
   function run(sel, fn) {
