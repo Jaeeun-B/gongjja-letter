@@ -281,8 +281,9 @@
     if (!ctx) return;
 
     var COLORS = ['#E0413F', '#1C2A4A', '#3F7F4E', '#F2B230', '#4D9BE0', '#F06A3C', '#D9D4CA'];
-    var REST = 4;        // 바닥에 머무는 시간(초)
-    var FADE = 1.5;      // 사라지는 시간(초)
+    var REST = 3;        // 바닥에 머무는 시간(초)
+    var FADE = 1.2;      // 사라지는 시간(초)
+    var G = 520;         // 중력 px/s²
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
 
@@ -312,8 +313,9 @@
         x: 8 + Math.random() * (W - 16),
         y: -8,
         r: 2.5 + Math.random() * 3,
-        v: 45 + Math.random() * 55,          // 내려오는 속도 px/s
-        sway: 6 + Math.random() * 10,        // 좌우 흔들림 폭
+        v: 60 + Math.random() * 60,          // 처음 속도 px/s
+        vmax: 300 + Math.random() * 200,     // 최고 속도 px/s
+        sway: 10 + Math.random() * 14,       // 좌우 흔들림 폭
         phase: Math.random() * 6.28,
         c: COLORS[(Math.random() * COLORS.length) | 0],
         rest: 0,
@@ -339,7 +341,7 @@
       spawnIn -= dt;
       if (spawnIn <= 0 && dots.length < max) {
         dots.push(make());
-        spawnIn = .2 + Math.random() * .3;
+        spawnIn = .08 + Math.random() * .17;
       }
       for (var i = dots.length - 1; i >= 0; i--) {
         var d = dots[i];
@@ -351,6 +353,7 @@
           }
           continue;
         }
+        if (d.v < d.vmax) d.v = Math.min(d.vmax, d.v + G * dt);
         d.y += d.v * dt;
         d.x += Math.cos(clock * 1.3 + d.phase) * d.sway * dt;
         if (d.y >= H - d.r) { d.y = H - d.r; d.rest = 1e-6; }
