@@ -52,7 +52,14 @@
   function renderLatest(el) {
     var s = latestSeason();
     if (!s) return;
-    el.innerHTML = groups(worksIn(s.id)).map(function (g) {
+    // 메인 차례에는 필자마다 첫 글 하나만
+    var shown = {};
+    var list = groups(worksIn(s.id)).filter(function (g) {
+      if (shown[g.author]) return false;
+      shown[g.author] = true;
+      return true;
+    });
+    el.innerHTML = list.map(function (g) {
       var first = g.works[0];
       var parts = g.works.length > 1
         ? '<span class="entry-parts">' + g.works.map(function (w) {
