@@ -77,7 +77,6 @@
       );
     }).join('');
     document.querySelectorAll('[data-latest-label]').forEach(function (n) { n.innerHTML = seasonName(s); });
-    document.querySelectorAll('[data-latest-hanja]').forEach(function (n) { n.textContent = s.hanja || ''; });
   }
 
   // ---------- 칼럼집 ----------
