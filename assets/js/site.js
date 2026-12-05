@@ -42,7 +42,7 @@
     works.forEach(function (w) {
       var key = w.series || w.id;
       var g = out.filter(function (x) { return x.key === key; })[0];
-      if (!g) { g = { key: key, title: w.series || w.title, author: w.author, genre: w.genre, works: [] }; out.push(g); }
+      if (!g) { g = { key: key, title: w.series || w.title, author: w.author, works: [] }; out.push(g); }
       g.works.push(w);
     });
     return out;
@@ -61,7 +61,7 @@
         : '<span class="entry-parts"></span>';
       return (
         '<li class="entry">' +
-          '<span class="entry-who"><b>' + esc(g.author) + '</b>' + (g.genre ? ' ' + esc(g.genre) : '') + '</span>' +
+          '<span class="entry-who"><b>' + esc(g.author) + '</b></span>' +
           '<a class="entry-title" href="' + esc(href(first)) + '">' + esc(g.title) + '</a>' +
           parts +
         '</li>'
